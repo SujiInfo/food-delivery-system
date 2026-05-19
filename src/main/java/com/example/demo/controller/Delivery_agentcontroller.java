@@ -5,21 +5,22 @@ import com.example.demo.service.Delivery_agentservice;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
-@RequestMapping("/agents")
+@RequestMapping("/agent")
 public class Delivery_agentcontroller {
 
     @Autowired
     private Delivery_agentservice service;
 
     @PostMapping
-    public Delivery_agent add(@RequestBody Delivery_agent a) {
+    public Delivery_agent save(@RequestBody Delivery_agent a) {
         return service.save(a);
     }
 
-    @GetMapping("/available")
-    public Object available() {
-        return service.getAvailable();
+    @GetMapping
+    public List<Delivery_agent> getAll() {
+        return service.getAll();
     }
 }
-

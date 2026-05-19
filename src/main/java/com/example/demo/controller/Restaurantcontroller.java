@@ -5,20 +5,22 @@ import com.example.demo.service.Restaurantservice;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
-@RequestMapping("/restaurants")
+@RequestMapping("/restaurant")
 public class Restaurantcontroller {
 
     @Autowired
     private Restaurantservice service;
 
     @PostMapping
-    public Restaurant add(@RequestBody Restaurant r) {
+    public Restaurant save(@RequestBody Restaurant r) {
         return service.save(r);
     }
 
     @GetMapping
-    public Object getAll() {
+    public List<Restaurant> getAll() {
         return service.getAll();
     }
 }

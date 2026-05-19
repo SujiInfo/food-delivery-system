@@ -1,5 +1,12 @@
-⚙️ 3. SERVICES
-Customerservice
+package com.example.demo.service;
+
+import com.example.demo.model.Customer;
+import com.example.demo.repository.Customerrepository;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+
 @Service
 public class Customerservice {
 
@@ -12,29 +19,5 @@ public class Customerservice {
 
     public List<Customer> getAll() {
         return repo.findAll();
-    }
-}
-Restaurantservice
-@Service
-public class Restaurantservice {
-
-    @Autowired
-    private Restaurantrepository repo;
-
-    public Restaurant save(Restaurant r) {
-        return repo.save(r);
-    }
-
-    public List<Restaurant> getAll() {
-        return repo.findAll();
-    }
-
-    public Restaurant getById(Long id) {
-        return repo.findById(id)
-                .orElseThrow(() -> new RuntimeException("Not found"));
-    }
-
-    public void delete(Long id) {
-        repo.deleteById(id);
     }
 }

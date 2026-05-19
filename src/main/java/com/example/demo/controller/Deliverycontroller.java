@@ -5,16 +5,17 @@ import com.example.demo.service.Deliveryservice;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("/delivery")
 public class Deliverycontroller {
 
     @Autowired
-    private Deliveryservice deliveryService;
+    private Deliveryservice service;
 
-    // COMPLETE DELIVERY API
-    @PutMapping("/complete/{orderId}")
-    public Delivery completeDelivery(@PathVariable Long orderId) {
-        return deliveryService.completeDelivery(orderId);
+    @GetMapping
+    public List<Delivery> getAll() {
+        return service.getAll();
     }
 }
